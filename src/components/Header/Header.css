@@ -1,0 +1,288 @@
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 50;
+    transition: all 0.3s ease;
+    background: var(--color-bg);
+    font-family: 'Lexend Tera', sans-serif;
+
+
+}
+
+.header-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--color-bg);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    font-family: 'Lexend Tera', sans-serif;
+
+
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 5px;
+    background: var(--color-primary);
+
+}
+
+.top-bar-left {
+    display: flex;
+    flex: .27;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+    color: #fff;
+
+}
+
+.top-bar-left a {
+    margin-right: 1rem;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+
+}
+
+.top-bar-right {
+    display: flex;
+    flex: 1;
+    justify-content: end;
+    align-items: center;
+    padding: 0 10px;
+    gap: 20px;
+    color: var(--color-bg);
+
+
+
+}
+
+.logo {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    font-size: 1.8rem;
+    font-weight: bold;
+    padding: 0.8rem;
+    /* Degradê de fundo */
+    background: var(--color-primary)
+}
+
+.logo img {
+    /* ou um valor fixo tipo 50px */
+    width: 30%;
+    display: block;
+}
+
+
+.nav {
+    flex: 1;
+    display: flex;
+    gap: 1.2rem;
+    padding: 1rem;
+}
+
+.social a {
+    margin-left: 0.5rem;
+    color: #fff;
+    text-decoration: none;
+}
+
+
+.nav a {
+    position: relative;
+    color: var(--color-text-primary);
+    text-decoration: none;
+    padding-bottom: 4px;
+    font-size: 14px;
+    font-weight: bolder;
+
+}
+
+.nav a.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120%;
+    height: 3px;
+    background-color: var(--color-text-primary);
+    border-radius: 2px;
+}
+
+.header.scrolled,
+.header-scrolled {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--color-bg);
+    color: var(--color-text-primary);
+    padding: 0;
+    width: 100%;
+
+}
+
+.header.scrolled {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+
+}
+
+.header-scrolled .logo {
+    flex: 0.5;
+    display: flex;
+    justify-content: start;
+    font-size: 1.8rem;
+    font-weight: bold;
+    padding: 0.8rem;
+    background: transparent;
+    color: #1c4454;
+}
+
+.header-scrolled .logo img {
+    /* ou um valor fixo tipo 50px */
+    width: 50%;
+    display: block;
+}
+
+.header-scrolled .nav {
+    flex: 1;
+    display: flex;
+    gap: 1.2rem;
+    padding: 0.5rem;
+}
+
+.header-scrolled .nav a {
+    color: var(--color-text-primary);
+
+
+}
+
+.header-scrolled .nav a.active::after {
+    background-color: var(--color-text-primary);
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 1.8rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--color-text-primary);
+}
+
+.close-btn {
+    display: none;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 1024px) {
+    .logo img {
+        max-width: 140px;
+    }
+}
+
+@media (max-width: 768px) {
+    .top-bar {
+        display: none;
+    }
+
+    .header {
+        padding: 10px 0;
+        /* sem padding lateral */
+        background: #1c4454;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        width: 100%;
+        /* garante largura total */
+        left: 0;
+    }
+
+    .header-top {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 0;
+        /* pode manter um leve padding */
+        background: #1c4454;
+        width: 100%;
+        /* garante largura total */
+        box-shadow: none;
+
+    }
+
+
+
+    .header-scrolled {
+        background: var(--color-bg);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: none;
+        padding: 12px 0px;
+    }
+
+
+
+    .logo img {
+        width: 220px;
+
+    }
+
+    .menu-toggle {
+        display: block;
+        font-size: 1.8rem;
+        color: #fff;
+        margin-top: 10px;
+        margin-right: 10px;
+    }
+
+    /* Menu mobile ocupa a tela toda */
+    .nav {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        height: 30vh;
+        /* tela cheia */
+        width: 92%;
+        background: var(--color-bg);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        transform: translateY(-170%);
+        transition: transform 0.3s ease;
+        z-index: 1000;
+    }
+
+    .nav.open {
+        transform: translateY(0);
+    }
+
+    .nav a {
+        font-size: 1rem;
+        color: var(--color-primary);
+        font-weight: 600;
+        width: 100%;
+        text-align: center;
+        border-bottom: 1px solid var(--color-primary);
+    }
+
+    .close-btn {
+        display: block;
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        font-size: 2rem;
+        color: var(--color-primary);
+        background: none;
+        border: none;
+        cursor: pointer;
+    }
+}

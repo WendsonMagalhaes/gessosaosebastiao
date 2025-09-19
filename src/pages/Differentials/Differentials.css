@@ -1,0 +1,128 @@
+.differentials-section {
+    min-height: 20vh;
+    padding: 4rem 2rem;
+    text-align: center;
+    background: var(--color-primary);
+    opacity: 0;
+    transform: scale(0.3);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.differentials-section.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.differentials-title {
+    font-size: 2.5rem;
+    color: #fff;
+    margin-bottom: 3rem;
+    font-family: 'Lexend Tera', sans-serif;
+}
+
+/* Grid */
+.differentials-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Card */
+.differential-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 2rem 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+/* Animação em cascata */
+.differential-card.show {
+    animation: fadeUp 0.6s ease forwards;
+    animation-delay: var(--delay);
+}
+
+.differential-card .icon {
+    font-size: 2.5rem;
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+}
+
+.differential-card p {
+    font-size: 1.1rem;
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ------------------ RESPONSIVIDADE ------------------ */
+
+/* Tablets e celulares médios */
+@media (max-width: 768px) {
+    .differentials-section {
+        min-height: 20vh;
+        padding: 4rem .2rem;
+        text-align: center;
+        background: var(--color-primary);
+        opacity: 0;
+        transform: scale(0.3);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .differentials-grid {
+        grid-template-columns: repeat(2, 1fr);
+        /* 2 por linha */
+        gap: 1.5rem;
+    }
+
+    .differentials-title {
+        font-size: 2rem;
+    }
+
+    .differential-card {
+        padding: 1.5rem;
+    }
+
+    .differential-card p {
+        font-size: 0.9rem;
+    }
+}
+
+/* Celulares pequenos */
+@media (max-width: 480px) {
+    .differentials-grid {
+        grid-template-columns: repeat(2, 1fr);
+        /* 1 por linha */
+        gap: 1rem;
+    }
+
+    .differentials-title {
+        font-size: 1.8rem;
+    }
+
+    .differential-card {
+        padding: .5rem;
+    }
+
+    .differential-card p {
+        font-size: 0.8rem;
+    }
+
+    .differential-card .icon {
+        font-size: 2rem;
+    }
+}

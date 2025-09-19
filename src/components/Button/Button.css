@@ -1,0 +1,77 @@
+.btn {
+    font-size: 12px;
+    padding: 10px 10px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    font-family: 'Lexend Tera', sans-serif;
+
+}
+
+/* Azul cheio (fundo azul, texto branco) */
+.btn.blue {
+    background: var(--color-primary);
+    color: #fff;
+    border-color: var(--color-primary);
+}
+
+.btn.blue:hover {
+    background: var(--color-primary-hover);
+    /* azul mais escuro */
+}
+
+/* Azul vazado (fundo transparente, texto azul, borda azul) */
+.btn.blue-outline {
+    background: transparent;
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.btn.blue-outline:hover {
+    background: var(--color-primary);
+    color: #fff;
+}
+
+/* Branco cheio (fundo branco, texto azul) */
+.btn.white {
+    background: #fff;
+    color: var(--color-primary);
+    border-color: #fff;
+}
+
+.btn.white:hover {
+    background: var(--color-primary);
+    color: #fff;
+}
+
+/* Branco vazado (fundo transparente, texto branco, borda branca) */
+.btn.white-outline {
+    background: transparent;
+    color: #fff;
+    border-color: #fff;
+}
+
+.btn.white-outline:hover {
+    background: #fff;
+    color: var(--color-primary);
+}
+
+/* RESPONSIVIDADE: altera variáveis CSS */
+@media (max-width: 768px) {
+    .btn {
+        --btn-font-size: 12px;
+        --btn-padding: 10px 14px;
+        font-weight: bolder;
+    }
+}
+
+@media (max-width: 480px) {
+    .btn {
+        --btn-font-size: 10px;
+        --btn-padding: 14px 10px;
+        font-weight: bolder;
+
+    }
+}

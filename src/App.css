@@ -1,38 +1,28 @@
-.App {
-  text-align: center;
+:root {
+  --color-bg: #ffffff;
+
+  --color-text-primary: #1c4454;
+  --color-text-secondary: #fff;
+
+  --color-primary: #1c4454;
+  --color-primary-hover: #005f91;
+  --color-text: #03045e;
+
+  --color-second: #0077b6;
+  --color-light: #90e0ef;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+body.dark {
+  --color-bg: #121212;
+  --color-text-primary: #fff;
+  --color-text: #f0f0f0;
+  --color-primary: #1c4454;
+  --color-light: #0077b6;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
-
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+body {
+  margin: 0;
+  font-family: 'Lexend Tera', sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
 }
